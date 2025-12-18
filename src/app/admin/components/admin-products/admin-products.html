@@ -1,0 +1,67 @@
+<p>
+  <a routerLink="/admin/products/new" class="btn btn-primary">Нова продукція</a>
+</p>
+
+<div class="form-group">
+  <input 
+    #query 
+    (keyup)="filter($any(query).value)" 
+    type="text" 
+    class="form-control" 
+    placeholder="Search...">
+</div>
+
+<table class="table table-striped table-bordered table-hover">
+  <thead>
+    <tr>
+      <th style="width: 5%;">#</th> 
+      <th>Назва</th>
+      <th>Ціна</th>
+      <th style="width: 15%;"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productsForCurrentPage; let i = index">
+      <td>{{ (page - 1) * pageSize + i + 1 }}</td>
+      <td>{{ p.title }}</td>
+      <td>{{ p.price | currency:'₴' }}</td>
+      <td>
+        <a [routerLink]="['/admin/products/', p.key]">Редагувати</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between p-2">
+  
+  <div>
+    <strong>
+      Результати: 
+      {{ (page - 1) * pageSize + 1 }} - 
+      {{ (page - 1) * pageSize + productsForCurrentPage.length }} 
+      / {{ collectionSize }}
+    </strong>
+  </div>
+  
+  <div class="form-inline">
+    <label for="pageSizeSelect" class="mr-2">Ліміт:</label>
+    <select 
+      id="pageSizeSelect" 
+      class="form-control" 
+      style="width: 80px;"
+      [(ngModel)]="pageSize" 
+      (ngModelChange)="page = 1">
+      <option [value]="5">5</option>
+      <option [value]="10">10</option>
+      <option [value]="20">20</option>
+      <option [value]="50">50</option>
+    </select>
+  </div>
+
+  <ngb-pagination
+    [(page)]="page"
+    [pageSize]="pageSize"
+    [collectionSize]="collectionSize"
+    [boundaryLinks]="true">
+  </ngb-pagination>
+</div>

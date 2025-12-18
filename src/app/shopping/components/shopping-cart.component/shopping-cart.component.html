@@ -1,0 +1,48 @@
+<h1>Корзина</h1>
+<div class="row col-10"  *ngIf="cart$ | async as cart">
+    <p>
+        Ви маєте {{ cart.totalItemsCount }} товар(ів) в корзині.
+        <button 
+            *ngIf="cart.items.length"
+            (click)="clearCart()"
+            class="btn btn-light btn-sm">Очистити корзину</button>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Товар</th>
+                <th class="text-center" style="width: 230px">Кількість</th>
+                <th class="text-right" style="width: 200px">Ціна</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of cart.items">
+                <th>
+                    <div [style.backgroundImage]="'url(' + item.imageUrl + ')'" class="thumbnail" ></div>
+                <td>
+                    {{ item.title }}
+                </td>
+                <td>
+                    <product-quantity [product]="item" [shopping-cart]="cart">
+                    </product-quantity>
+                </td>
+                <td class="text-right">
+                    {{ item.totalPrice | currency:'₴' }}
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th class="text-right">{{ cart.totalPrice | currency:'₴' }}</th>
+            </tr>
+        </tfoot>
+    </table>
+    <a
+        *ngIf="cart.items.length"
+        routerLink="/check-out"
+        class="btn btn-primary">Перевірити</a>
+</div>
