@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { Category } from './category';
+import { Database } from '@angular/fire/database';
 
-import { Category } from 'shared/services/category';
-
-describe('Category', () => {
+describe('CategoryService', () => {
   let service: Category;
+  const dbMock = {};
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [
+        Category,
+        { provide: Database, useValue: dbMock }
+      ]
+    });
     service = TestBed.inject(Category);
   });
 

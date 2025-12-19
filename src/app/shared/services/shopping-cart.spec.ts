@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { ShoppingCartService } from './shopping-cart';
+import { Database } from '@angular/fire/database';
 
-import { ShoppingCartService } from 'shared/services/shopping-cart';
-
-describe('ShoppingCart', () => {
+describe('ShoppingCartService', () => {
   let service: ShoppingCartService;
+  const dbMock = {};
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [
+        ShoppingCartService,
+        { provide: Database, useValue: dbMock }
+      ]
+    });
     service = TestBed.inject(ShoppingCartService);
   });
 

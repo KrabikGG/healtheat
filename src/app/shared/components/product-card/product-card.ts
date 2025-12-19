@@ -20,5 +20,4 @@ export class ProductCard {
   addToCart() {
     this.cartService.addToCart(this.product);
   }
-
 }

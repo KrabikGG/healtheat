@@ -1,12 +1,19 @@
 import { TestBed } from '@angular/core/testing';
+import { Product } from './product';
+import { Database } from '@angular/fire/database';
 
-import { Product } from 'shared/services/product';
-
-describe('Product', () => {
+describe('ProductService', () => {
   let service: Product;
 
+  const dbMock = {};
+
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [
+        Product,
+        { provide: Database, useValue: dbMock }
+      ]
+    });
     service = TestBed.inject(Product);
   });
 

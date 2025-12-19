@@ -1,25 +1,31 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AdminOrders } from './admin-orders';
+import { Order } from 'shared/services/order';
+import { of } from 'rxjs';
 
 describe('AdminOrders', () => {
   let component: AdminOrders;
   let fixture: ComponentFixture<AdminOrders>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ AdminOrders ]
+  const orderServiceMock = {
+    getOrders: () => of([])
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ AdminOrders ],
+      providers: [
+        { provide: Order, useValue: orderServiceMock }
+      ]
     })
     .compileComponents();
-  }));
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(AdminOrders);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should be created', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 });

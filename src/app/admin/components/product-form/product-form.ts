@@ -24,8 +24,7 @@ export class ProductForm {
     private categoryService: Category, 
     private productService: Product) 
     {
-    const categoriesRef = ref(this.db, '/categories');
-    this.categories$ = listVal(categoriesRef, { keyField: 'key' });
+    this.categories$ = this.categoryService.getAll();
 
     this.route.paramMap.subscribe(params => {
       this.id = params.get('id');
